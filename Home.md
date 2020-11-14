@@ -1,8 +1,18 @@
 # Executable Neural Graph
 
+The Executable Neural Graph is an exploratory architecture that attempts to integrate a fully extensible scripting language into a simplified spiking neural network, with the goal of strong natural language understanding.
+
+Motivations for exploring such a network:
+
+* Open-ended, recursive concept representation.
+* Encoding is built on causal relations between concepts, including procedures as concepts (roles and subroutines).
+* Graph representation and graph operations are first-class (promotes program-centric abstraction).
+* Can be considered an “alternative” to program search, but also a supplement: SNN effectively conditions ad-hoc program search in the same way a ML model might, except that the program search procedure itself is also encoded in the SNN and can be modified by the SNN and reinforcement.
+* Knowledge graph is also easily represented, as concept property bindings.
+
 ## Mechanics
 
-To keep computation feasible while not constraining network fanout, we use a simplified [spiking neural network](https://en.wikipedia.org/wiki/Spiking_neural_network) (SNN) rather than matrices. While this means that the resulting model is not differentiable and gradient descent does not apply, this allows most paths of evaluation to drop out in any given computation. Furthermore this maps well to executable semantics, and allows for recurrent network topologies that would not preserve Bayesian semantics.
+To keep computation feasible while allowing for a flexible network topology, we use a simplified [spiking neural network](https://en.wikipedia.org/wiki/Spiking_neural_network) (SNN) rather than matrices. While this means that the resulting model is not differentiable and gradient descent does not apply, this allows most paths of evaluation to drop out in any given computation. Furthermore this maps well to executable semantics, and allows for recurrent network topologies that would not preserve Bayesian semantics.
 
 ### Nodes
 
@@ -74,9 +84,13 @@ Another construct that may be of value is the latch. Latches can be implemented 
 
 The area of focus this paradigm attempts to exploit is the adaptation of a self-modifying, Turing-complete program.
 
-Binary and topologically unconstrained networks have been investigated in the past, but as far as I can tell they have attempted to operate on pure convergence ([attractor networks](https://en.wikipedia.org/wiki/Attractor_network)), with constraints imposed upon global heuristics. A large body of more recent research (including deep learning) has focused instead on function approximation.
+The representational philosophies around semantic networks are based on [conceptual role semantics](https://en.wikipedia.org/wiki/Inferential_role_semantics), while this architecture includes interop with the JVM for a degree of grounding.
+
+Unlike deep learning and other ML-oriented lines of investigation, this line of investigation is program-centric rather than function-centric. Exceptions include the [Neural Turing Machine](https://en.wikipedia.org/wiki/Neural_Turing_machine), which has inspired some aspects of this architecture, such as fuzzy indexing.
 
 There is also a body of recent work dedicated to [program induction](https://www.sciencedirect.com/science/article/pii/S1364661320301741), which I am only now beginning to digest. It is likely that the exploration and program induction techniques investigated in this area will need to be incorporated into the adaptive program here in order to allow it to explore and evolve efficiently on its own.
+
+Most of the current work around spiking neural networks seems to be around computational neurology and neuromorphic computing, and is not directly related.
 
 The ideas around extensible languages were explored in an earlier prototype, [Alchemy](https://github.com/AsturaPhoenix/alchemy). That project was shelved as it became apparent that an extensible rewrite parser may share some characteristics with semantic networks and led to this project.
 
