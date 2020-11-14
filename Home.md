@@ -28,7 +28,7 @@ This is an area under active development. For additional details of dubious vera
 
 ### Synapses
 
-Synapses represent the junction between nodes. The synapses used are a heavily simplified [leaky integrate and fire](https://en.wikipedia.org/wiki/Biological_neuron_model) model with linear combination and linear decay in long- and short-decay timing profiles.
+Synapses represent the junction between nodes. In strict neurobiological terms, what we describe as a "synapse" here for convenience is actually the combination of synapses and dendritic summation. The synapses used are a heavily simplified [leaky integrate and fire](https://en.wikipedia.org/wiki/Biological_neuron_model) model with linear combination and linear decay in long- and short-decay timing profiles.
 
 At a high level, the SNN operates as a time-continuous mapping from states to actions. The line between states and actions is blurred, as nodes towards built-in actions are themselves atoms of state. The states thus considered can be described as abstract aggregates of recency-weighted node activations.
 
@@ -84,7 +84,7 @@ Another construct that may be of value is the latch. Latches can be implemented 
 
 The area of focus this paradigm attempts to exploit is the adaptation of a self-modifying, Turing-complete program.
 
-The representational philosophies around semantic networks are based on [conceptual role semantics](https://en.wikipedia.org/wiki/Inferential_role_semantics), while this architecture includes interop with the JVM for a degree of grounding.
+The representational philosophies around this kind of semantic network are based on [conceptual role semantics](https://en.wikipedia.org/wiki/Inferential_role_semantics), while this architecture includes interop with the JVM for a degree of grounding.
 
 Unlike deep learning and other ML-oriented lines of investigation, this line of investigation is program-centric rather than function-centric. Exceptions include the [Neural Turing Machine](https://en.wikipedia.org/wiki/Neural_Turing_machine), which has inspired some aspects of this architecture, such as fuzzy indexing.
 
