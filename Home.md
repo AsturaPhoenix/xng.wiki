@@ -2,12 +2,12 @@
 
 The Executable Neural Graph is an exploratory architecture that attempts to integrate a fully extensible scripting language into a simplified spiking neural network, with the goal of strong natural language understanding.
 
-Motivations for exploring such a network:
+Motivations for exploring such an architecture:
 
 * Open-ended, recursive concept representation includes knowledge, roles, and Turing-complete procedures (causal chains).
 * Time-decaying linear combinations can encode logic, coincidence, salience, and (extremely rough) Bayesian priors.
-* Activation cascades encode various types of abstraction; graph operations enable symbolic manipulation and refactoring.
-* Fuzzy indexing and conceptual superposition handles some degree of ambiguity.
+* Activation cascades encode various types of abstraction, and graph operations enable symbolic manipulation and refactoring.
+* Fuzzy indexing and conceptual superposition handle some degree of ambiguity.
 
 Hypotheses:
 
