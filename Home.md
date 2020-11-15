@@ -12,7 +12,7 @@ Motivations for exploring such an architecture:
 Hypotheses:
 
 * This architecture can, with reasonable bootstrap, process input as a scripting language sensitive to reinforcement and feasibly extensible at runtime with interactive disambiguation.
-* Language extension is a possible path to partially grounded natural language programming.
+* Language extension is a possible path to natural language programming and partially grounded natural language understanding.
 
 ## Mechanics
 
