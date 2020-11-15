@@ -4,11 +4,15 @@ The Executable Neural Graph is an exploratory architecture that attempts to inte
 
 Motivations for exploring such a network:
 
-* Open-ended, recursive concept representation.
-* Encoding is built on causal relations between concepts, including procedures as concepts (roles and subroutines).
-* Graph representation and graph operations are first-class (promotes program-centric abstraction).
-* Can be considered an “alternative” to program search, but also a supplement: SNN effectively conditions ad-hoc program search in the same way a ML model might, except that the program search procedure itself is also encoded in the SNN and can be modified by the SNN and reinforcement.
-* Knowledge graph is also easily represented, as concept property bindings.
+* Open-ended, recursive concept representation includes knowledge, roles, and Turing-complete procedures (causal chains).
+* Time-decaying linear combinations can encode logic, coincidence, salience, and (extremely rough) Bayesian priors.
+* Activation cascades encode various types of abstraction; graph operations enable symbolic manipulation and refactoring.
+* Fuzzy indexing and conceptual superposition handles some degree of ambiguity.
+
+Hypotheses:
+
+* This architecture can, with reasonable bootstrap, process input as a scripting language sensitive to reinforcement and feasibly extensible at runtime with interactive disambiguation.
+* Language extension is a possible path to partially grounded natural language programming.
 
 ## Mechanics
 
