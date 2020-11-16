@@ -88,7 +88,7 @@ Another construct that may be of value is the latch. Latches can be implemented 
 
 The area of focus this paradigm attempts to exploit is the adaptation of a self-modifying, Turing-complete program.
 
-The representational philosophies around this kind of semantic network are based on [conceptual role semantics](https://en.wikipedia.org/wiki/Inferential_role_semantics), while this architecture includes interop with the JVM for a degree of grounding.
+The representational philosophies around this kind of semantic network are based on [frame semantics](https://en.wikipedia.org/wiki/Frame_semantics_(linguistics)) and [conceptual role semantics](https://en.wikipedia.org/wiki/Inferential_role_semantics), while this architecture also includes interop with the JVM for a degree of grounding.
 
 Unlike deep learning and other ML-oriented lines of investigation, this line of investigation is program-centric rather than function-centric. Exceptions include the [Neural Turing Machine](https://en.wikipedia.org/wiki/Neural_Turing_machine), which has inspired some aspects of this architecture, such as fuzzy indexing.
 
