@@ -5,7 +5,7 @@ The Executable Neural Graph is an exploratory architecture that attempts to inte
 Motivations for exploring such an architecture:
 
 * Open-ended, recursive concept representation includes knowledge, roles, and Turing-complete procedures (causal chains).
-* Time-decaying linear combinations can encode logic, coincidence, salience, and (extremely rough) Bayesian priors.
+* Time-decaying linear combinations can encode logic, coincidence, salience, and (extremely) rough Bayesian priors.
 * Activation cascades encode various types of abstraction, and graph operations enable symbolic manipulation and refactoring.
 * Fuzzy indexing and conceptual superposition handle some degree of ambiguity.
 
@@ -32,7 +32,7 @@ This is an area under active development. For additional details of dubious vera
 
 ### Synapses
 
-Synapses represent the junction between nodes. In strict neurobiological terms, what we describe as a "synapse" here for convenience is actually the combination of synapses and dendritic summation. The synapses used are a heavily simplified [leaky integrate and fire](https://en.wikipedia.org/wiki/Biological_neuron_model) model with linear combination and linear decay in long- and short-decay timing profiles.
+Synapses represent the junction between nodes. In strict neurobiological terms, what we describe as a "synapse" here for convenience is actually the combination of synapses and dendritic/somatic summation. These synapses are a heavily simplified [leaky integrate and fire](https://en.wikipedia.org/wiki/Biological_neuron_model) model with linear combination and linear decay in long- and short-decay timing profiles.
 
 At a high level, the SNN operates as a time-continuous mapping from states to actions. The line between states and actions is blurred, as nodes towards built-in actions are themselves atoms of state. The states thus considered can be described as abstract aggregates of recency-weighted node activations.
 
