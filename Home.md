@@ -30,13 +30,13 @@ Clusters are collections of nodes that constrain overarching connection topologi
 
 This is an area under active development. For additional details of dubious veracity, please refer to the [Inter-cluster relations for fun and profit](https://docs.google.com/document/d/1s6RjSBI8i2uzhhD8nv96QJy2JVDaByFwyLFHbg01vdA) design dump.
 
-### Synapses
+### Integrators
 
-Synapses represent the junction between nodes. In strict neurobiological terms, what we describe as a "synapse" here for convenience is actually the combination of synapses and dendritic/somatic summation. These synapses are a heavily simplified [leaky integrate and fire](https://en.wikipedia.org/wiki/Biological_neuron_model) model with linear combination and linear decay in long- and short-decay timing profiles.
+Integrators represent the junctions between nodes, and are an analogue of neural synapses and dendritic/somatic summation. These integrators are a heavily simplified [leaky integrate and fire](https://en.wikipedia.org/wiki/Biological_neuron_model) model with linear combination and linear decay in long- and short-decay timing profiles.
 
 At a high level, the SNN operates as a time-continuous mapping from states to actions. The line between states and actions is blurred, as nodes towards built-in actions are themselves atoms of state. The states thus considered can be described as abstract aggregates of recency-weighted node activations.
 
-Biologically, several more complex mechanisms should be at work, which are omitted from the prototype in the short term. In particular, the simplified synapse model does not exhibit [adaptation or vesicle depletion](https://en.wikipedia.org/wiki/Synaptic_fatigue), and decay is linear.
+Biologically, several more complex mechanisms should be at work, which are omitted from the prototype in the short term. In particular, the simplified model does not exhibit [adaptation or vesicle depletion](https://en.wikipedia.org/wiki/Synaptic_fatigue), and decay is linear.
 
 ### Distributions
 
@@ -102,6 +102,8 @@ The ideas around extensible languages were explored in an earlier prototype, [Al
 
 The docs that follow are the unfiltered design dumps in use during development, from newest to oldest. The material in these documents is unlikely to be correct and should not be regarded as documentation.
 
+* [Not Residuals](https://docs.google.com/document/d/1sn3fTnMWCZIJhg7BFkH5kiODcuihjPo3FkIuyNIh55E)
+* [YALGR](https://docs.google.com/document/d/1SR0Z_m0TSWB1qRLBBs28IzbZ2Pv2IYWo7jp1wGpUDF0)
 * [Ramblings of a neuromorphic computer](https://docs.google.com/document/d/1jHAo-Uo5EnDO5k8T_TrSVvyQSk-Q-9QjJeqxzC06HqU)
 * [Inter-cluster relations for fun and profit](https://docs.google.com/document/d/1s6RjSBI8i2uzhhD8nv96QJy2JVDaByFwyLFHbg01vdA)
 * [Late game via imitation](https://docs.google.com/document/d/1yLwS7jc68y2iI_YOqapI7gwf_fuKhTe4vxJp2Ziy75E)
