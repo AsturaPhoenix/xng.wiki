@@ -1,34 +1,18 @@
 # Executable Neural Graph
 
-The Executable Neural Graph is an exploratory architecture that attempts to integrate a fully extensible scripting language into a simplified spiking neural network, with the goal of strong natural language understanding.
+This project explores a novel artificial neural architecture/application. Here, a simplified [spiking neural network](https://en.wikipedia.org/wiki/Spiking_neural_network) represents Turing-complete computation as a many-to-many cyclic causal graph with effector nodes that can alter graph structure and perform interop such as I/O. Logical operations are encoded in edges with coefficients that specify how presynaptic spikes contribute to postsynaptic integrators.
 
-Motivations for exploring such an architecture:
-
-* Open-ended, recursive concept representation includes knowledge, roles, and Turing-complete procedures (causal chains).
-* Time-decaying linear combinations can encode logic, coincidence, salience, and (extremely) rough Bayesian priors.
-* Activation cascades encode various types of abstraction, and graph operations enable symbolic manipulation and refactoring.
-* Fuzzy indexing and conceptual superposition handle some degree of ambiguity.
-
-Hypotheses:
-
-* This architecture can, with reasonable bootstrap, process input as a scripting language sensitive to reinforcement and feasibly extensible at runtime with interactive disambiguation.
-* Language extension is a possible path to natural language programming and partially grounded natural language understanding.
+This architecture combines neural computation and syntax extension towards strong (general) natural language understanding. The hypothesis is that by implementing a fully runtime-extensible interactive interpreter within a simplified spiking neural network, we can leverage explicit programming, syntax extension, and reinforcement learning to extend the interpreted language towards natural language in a tractable way.
 
 ## Mechanics
 
-To keep computation feasible while allowing for a flexible network topology, we use a simplified [spiking neural network](https://en.wikipedia.org/wiki/Spiking_neural_network) (SNN) rather than matrices. While this means that the resulting model is not differentiable and gradient descent does not apply, this allows most paths of evaluation to drop out in any given computation. Furthermore this maps well to executable semantics, and allows for recurrent network topologies that would not preserve Bayesian semantics.
+The choice of a spiking neural network over a more conventional ANN is a little atypical and warrants further discussion. The two primary features driving this choice are topological flexibility and discrete activation. In addition, targeted local tuning replaces broad optimization via gradient descent.
 
 ### Nodes
 
-Nodes are the atom of state and network structure, and are basically neurons. Nodes may allow presynaptic connections, postsynaptic connections, or both. Input nodes may be activated by the system, and action nodes can trigger built-in side effects.
+Nodes are the atom of state and network structure, and are basically neurons, with presynaptic and/or postsynaptic connections. Input nodes may be activated by the system, and action nodes can trigger built-in side effects.
 
-For now, we shall refer to nodes that can be presynaptic as priors and nodes that can be postsynaptic as posteriors. These terms should not be construed to rigorously carry their Bayesian implications, and different terms may be chosen in the future.
-
-### Clusters
-
-Clusters are collections of nodes that constrain overarching connection topologies and allow ensemble operations such as association and reinforcement. Special cluster implementations may have additional behaviors.
-
-This is an area under active development. For additional details of dubious veracity, please refer to the [Inter-cluster relations for fun and profit](https://docs.google.com/document/d/1s6RjSBI8i2uzhhD8nv96QJy2JVDaByFwyLFHbg01vdA) design dump.
+For now, we shall refer to nodes that can be presynaptic as priors and nodes that can be postsynaptic as posteriors. These terms should not be construed to carry their Bayesian implications, and different terms may be chosen in the future.
 
 ### Integrators
 
@@ -44,9 +28,25 @@ The coefficients governing the linear combination of incoming nodes in synapses 
 
 The current implementation is unimodal, evidence-based, and deterministic. Each instance can be roughly characterized by an expected value (coefficient) and a weight (resilience), with additional state and logic to tune behavior when feedback is received that suggests the generated value should have been different.
 
-Feedback to the distribution comes in the form of [STDP](https://en.wikipedia.org/wiki/Spike-timing-dependent_plasticity), reward/penalty-based reinforcement, and explicit manipulation by node actions (e.g. binding, unbinding, and scaling).
+Feedback to the distribution comes in the form of [STDP](https://en.wikipedia.org/wiki/Spike-timing-dependent_plasticity), reward/penalty-based reinforcement, and capture operations.
 
 An earlier implementation included random perturbation. However, system behavior at the time suggested that merely incorporating causal feedback in conjunction with race conditions seemed sufficient to guide convergence via reinforcement. The architecture has changed drastically since then, so it is unclear whether this will continue to be sufficient.
+
+### Clusters
+
+Clusters are collections of nodes that constrain overarching connection topologies and allow ensemble operations such as capture (association and disassociation), reinforcement, suppression, and state reset. Special cluster implementations may have additional behaviors.
+
+#### Capture
+
+Generalized capture is a combined association/disassociation operation, and is the primary mechanism for modifying graph structure. This operation captures a posterior activation state to be reproduced by activations in a set of prior clusters, using particular timing profiles. Posteriors are captured by coincidence and priors are captured by trace (activation recency in the context of the specified timing profiles).
+
+#### Suppression
+
+Suppression is an inhibitory operation that momentarily inhibits edges between specified clusters. This is different from normal inhibition in that the degree of inhibition is effectively based on the excitation rather than learned inhibitory coefficients. This is useful for doing captures without side effects.
+
+#### State reset
+
+Integrators and traces in a cluster can be reset to prepare for a new computation without waiting for them to decay naturally.
 
 ## Bootstrapping
 
@@ -58,50 +58,35 @@ To facilitate interop with built-in logic, a special `DataCluster` contains post
 
 Nodes values may be mutable or final. Mutable nodes additionally trigger a dedicated node when they are assigned to.
 
-### Context binding
+### Binding
 
-Context binding is a mechanism that helps us bind priors to a cluster that can also effectively be posteriors of that cluster in a way that allows us to refer to those posteriors without undue risk of spuriously activating further nodes predicated on the context. To accomplish this, we introduce the `GatedBiCluster`, which effectively acts as an input (entity) cluster connected to an output (context) cluster with the output predicated on a gating node. While probably not strictly required, this cluster allows us to easily and consistently implement such a mechanism without repeatedly worrying about setting up the connections.
+The [Binding Problem](https://en.wikipedia.org/wiki/Binding_problem) and its computational specialization of variable binding are cornerstones of general intelligence research. The current mechanism uses suppression and capture to conjunctively bind values to their context and naming priors. However, the naive way of doing this loses associativity, so work is in progress to make each property instance separately addressable.
 
-In addition to context, this mechanism can be used for property bindings ([entity-attribute-value](https://en.wikipedia.org/wiki/Entity%E2%80%93attribute%E2%80%93value_model)), dictionary storage, and stack frames.
+Computationally, binding can be used for context, property bindings, dictionary storage, and stack frames.
 
 ### Stack frames
 
-Stack frames are a special application of context binding where context entity nodes are "pushed onto a stack" by way of binding them to a stack node while scaling down any existing posteriors of that node. They are popped by activating the stack node and disassociating the resulting posteriors, and then scaling up any remaining posteriors.
+Stack frames are a special application of binding that facilitate contextual computation. Stacks are implemented using frames linked by property bindings. Previously, we explored an edge scaling method, which worked well but can be fragile and wasn't as compatible with temporal summation probing as we'd hoped.
 
 Stack frames may additionally serve in other capacities as representations of a task, such as in parsing, planning, and episodic memory.
 
-For more up-to-date (or, someday, less obsolete) rambling, see the [Ramblings of a neuromorphic computer](https://docs.google.com/document/d/1jHAo-Uo5EnDO5k8T_TrSVvyQSk-Q-9QjJeqxzC06HqU) design dump.
+### STM registers
 
-### Calling convention
-
-Unlike more classical calling conventions, there is no intrinsic handling of a return value in the stack frames described above. Instead, we can push interstitial tasks onto the stack that bind or copy results from dependency tasks into their dependent tasks.
-
-In addition to binding arguments to stack frames, which can be seen as named arguments, we can also allow sequential activations to represent positional arguments. This is a straightforward way to implement interop, as built-ins can simply listen to the data cluster for arguments. This is less straightforward for node-space calls. One possibility is to bind positional arguments on a timed cadence.
+Short-term memory registers are special, single-node clusters that can be easily bound to and unbound from posteriors so that they may be used as registers. These constructs facilitate computation similar to registers in a classical architecture.
 
 ### Decoders and other constructs
 
-Decoders are domain-specific built-in boosts that can be activated on data to decode into more meaningful node ensembles. A simple example of this is a Boolean decoder, which simply activates a different node depending on whether a value is true. Other decoders in use are binary decoders and character class decoders.
+"Constructs" such as decoders are mechanisms that implement action node side effects.
 
-Another construct that may be of value is the latch. Latches can be implemented in node space using timing loops but are thus not as simple nor as robust as they could be (although this may be indicative of missing design requirements).
+Decoders are domain-specific built-in boosts that can be activated on data to decode into more meaningful node ensembles. A simple example of this is a Boolean decoder, which simply activates a different node depending on whether a value is true. Other decoders in use are binary decoders and character class decoders. Decoders here play a similar role to encoders in ANNs, so the nomenclature may change.
 
-## Relation to prior art
-
-The area of focus this paradigm attempts to exploit is the adaptation of a self-modifying, Turing-complete program.
-
-The representational philosophies around this kind of semantic network are based on [frame semantics](https://en.wikipedia.org/wiki/Frame_semantics_(linguistics)) and [conceptual role semantics](https://en.wikipedia.org/wiki/Inferential_role_semantics), while this architecture also includes interop with the JVM for a degree of grounding.
-
-Unlike deep learning and other ML-oriented lines of investigation, this line of investigation is program-centric rather than function-centric. Exceptions include the [Neural Turing Machine](https://en.wikipedia.org/wiki/Neural_Turing_machine), which has inspired some aspects of this architecture, such as fuzzy indexing.
-
-There is also a body of recent work dedicated to [program induction](https://www.sciencedirect.com/science/article/pii/S1364661320301741), which I am only now beginning to digest. It is likely that the exploration and program induction techniques investigated in this area will need to be incorporated into the adaptive program here in order to allow it to explore and evolve efficiently on its own.
-
-Most of the current work around spiking neural networks seems to be around computational neurology and neuromorphic computing, and is not directly related.
-
-The ideas around extensible languages were explored in an earlier prototype, [Alchemy](https://github.com/AsturaPhoenix/alchemy). That project was shelved as it became apparent that an extensible rewrite parser may share some characteristics with semantic networks and led to this project.
+Another particularly important construct is the `CoincidentEffect`, upon which several other side effects are built. This applies an action to any node within a target cluster that is active at the same time as the effector node.
 
 ### Design dumps
 
 The docs that follow are the unfiltered design dumps in use during development, from newest to oldest. The material in these documents is unlikely to be correct and should not be regarded as documentation.
 
+* [Fine Control](https://docs.google.com/document/d/1iqGQEtbZpcqREAEgxx3nKiOhDRsmA-RdR9xM1rJpDkE)
 * [Stack Frames in Depth](https://docs.google.com/document/d/1KH20eOibScQLecgoOC4woLADASjuvAqJBn_w2DlBM_g)
 * [Not Residuals](https://docs.google.com/document/d/1sn3fTnMWCZIJhg7BFkH5kiODcuihjPo3FkIuyNIh55E)
 * [YALGR](https://docs.google.com/document/d/1SR0Z_m0TSWB1qRLBBs28IzbZ2Pv2IYWo7jp1wGpUDF0)
