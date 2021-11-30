@@ -82,7 +82,7 @@ Decoders are domain-specific built-in boosts that can be activated on data to de
 
 Another particularly important construct is the `CoincidentEffect`, upon which several other side effects are built. This applies an action to any node within a target cluster that is active at the same time as the effector node.
 
-### Design dumps
+## Design dumps
 
 The docs that follow are the unfiltered design dumps in use during development, from newest to oldest. The material in these documents is unlikely to be correct and should not be regarded as documentation.
 
