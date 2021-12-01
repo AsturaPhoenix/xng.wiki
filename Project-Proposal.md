@@ -15,7 +15,7 @@ foo: bar, (baz, boz)
 ```
 
 
-could construct a sequence that, upon recognizing “foo”, fires bar and then baz and boz in parallel. This is a toy example that glosses over many important details (e.g. interpreter mechanics, effectors, node clusters, plasticity, and timing), but from these elements we can start extending the language by associating sequences with syntax recognition and interpreter reflection. We can add operators such as member access, assignment, and function calls to get familiar C-like syntax such as
+could construct a sequence that, upon recognizing “foo”, fires bar and then baz and boz in parallel. This is a toy example that glosses over many important details (e.g. interpreter mechanics, effectors, node clusters, plasticity, and timing), but from these elements we can extend the language by associating sequences with syntax recognition and interpreter reflection. We can add operators such as member access, assignment, and function calls to get familiar C-like syntax such as
 
 
 ```
