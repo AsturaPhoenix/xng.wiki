@@ -2,7 +2,7 @@
 
 This project explores a novel artificial neural architecture/application. Here, a simplified [spiking neural network](https://en.wikipedia.org/wiki/Spiking_neural_network) represents Turing-complete computation as a many-to-many cyclic causal graph with effector nodes that can alter graph structure and perform interop such as I/O. Logical operations are encoded in edges with coefficients that specify how presynaptic spikes contribute to postsynaptic integrators.
 
-This architecture combines neural computation and syntax extension towards strong (general) natural language understanding. The hypothesis is that by implementing a fully runtime-extensible interactive interpreter within a simplified spiking neural network, we can leverage explicit programming, syntax extension, and reinforcement learning to extend the interpreted language towards natural language in a tractable way.
+This architecture combines neural computation and language extension towards strong (general) natural language understanding. The hypothesis is that by implementing a fully runtime-extensible interactive interpreter within a simplified spiking neural network, we can leverage explicit programming, language extension, and reinforcement learning to extend the interpreted language towards natural language in a tractable way.
 
 ## Mechanics
 
